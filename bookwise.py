@@ -1,47 +1,49 @@
 import streamlit as st
-from datetime import date
 
 st.set_page_config(page_title="ARJ Vertex - Physiotherapy", page_icon="💪", layout="centered")
 
-st.title("💪 ARJ Vertex - Physiotherapy Clinic")
-st.write("Treatment for Back Pain, Knee Pain and Shoulder Pain - Book Your Session")
-
-st.divider()
-
-# --- Doctors ---
-st.subheader("👨‍⚕️ Our Physiotherapists")
-
-doctors = {
-    "Dr. Ayesha Khan - Back Pain Specialist": ["Back Pain", "Slip Disc", "Sciatica"],
-    "Dr. Bilal Ahmed - Sports Injury Specialist": ["Sports Injury", "Knee Pain", "Shoulder Pain"],
-    "Dr. Sana Malik - Neuro Physio": ["Paralysis Recovery", "Stroke Rehab", "Balance Issue"],
+# Golden + Green Animated Background
+st.markdown("""
+<style>
+.stApp {
+    background: linear-gradient(-45deg, #1a1a2e, #16213e, #0f3460, #e94560, #f6c453);
+    background-size: 400% 400%;
+    animation: gradient 15s ease infinite;
+    color: white;
 }
+@keyframes gradient {
+    0% {background-position: 0% 50%;}
+    50% {background-position: 100% 50%;}
+    100% {background-position: 0% 50%;}
+}
+</style>
+""", unsafe_allow_html=True)
 
-doctor = st.selectbox("Select Doctor", list(doctors.keys()))
+try:
+    st.image("logo.jpg", width=200)
+except:
+    pass
 
-st.write("**Speciality:**")
-for s in doctors[doctor]:
-    st.write(f"- {s}")
+st.title("💪 ARJ Vertex Physiotherapy")
+st.write("Book your appointment in 30 seconds")
+st.divider()
+
+name = st.text_input("Your Name")
+phone = st.text_input("Your Phone Number")
+doctor = st.selectbox("Select Physiotherapist", ["Dr. Ayesha Khan", "Dr. Bilal Ahmed", "Dr. Sana Malik"])
+service = st.selectbox("Select Service", ["Back Pain", "Knee Pain", "Shoulder Pain", "Sports Injury", "Slip Disc", "Sciatica", "Paralysis Recovery"])
+date = st.date_input("Select Date")
+time = st.selectbox("Select Time", ["10:00 AM", "11:00 AM", "12:00 PM", "2:00 PM", "4:00 PM", "6:00 PM", "8:00 PM"])
 
 st.divider()
 
-# --- Booking ---
-st.subheader("📅 Book Your Session")
-
-name = st.text_input("Enter Your Name")
-phone = st.text_input("Mobile Number")
-service = st.selectbox("What Is Your Problem?", doctors[doctor])
-book_date = st.date_input("Select Date", date.today())
-book_time = st.selectbox("Select Time", ["10:00 AM", "11:00 AM", "12:00 PM", "04:00 PM", "05:00 PM", "06:00 PM", "07:00 PM"])
-sessions = st.selectbox("How Many Sessions?", ["1 Session - Rs. 1500", "5 Sessions - Rs. 6500", "10 Sessions - Rs. 12000"])
-
-if st.button("✅ Confirm Booking", use_container_width=True):
-    if name == "" or phone == "":
-        st.error("Please enter your Name and Mobile Number first!")
+if st.button("✅ Confirm Booking on WhatsApp", use_container_width=True):
+    if name and phone:
+        message = f"Assalamualaikum, I want to book an appointment.%0AName: {name}%0APhone: {phone}%0APhysiotherapist: {doctor}%0AService: {service}%0ADate: {date}%0ATime: {time}"
+        whatsapp_link = f"https://wa.me/923000000000?text={message}"
+        st.success(f"Thank you {name}! Your booking is ready.")
+        st.markdown(f"[👉 Click here to send on WhatsApp]({whatsapp_link})")
     else:
-        st.success(f"Thank you {name}! Your booking is confirmed.")
-        st.info(f"**Doctor:** {doctor}\n\n**Service:** {service}\n\n**Date:** {book_date}\n\n**Time:** {book_time}\n\n**Package:** {sessions}")
-        st.write("We will confirm you on WhatsApp.")
+        st.error("Please enter your Name and Phone Number")
 
-st.divider()
-st.caption("ARJ Vertex - Clean & Simple Booking System")
+st.caption("Powered by ARJ Vertex")
